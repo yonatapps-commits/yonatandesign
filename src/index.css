@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+
+/*
+  ─────────────────────────────────────────────────────────────────────────
+  DESIGN TOKENS — dark-cinematic register (yonatandesign)
+  Tailwind v4 CSS-first config. @theme tokens become utilities AND :root vars,
+  so they are the single runtime source of truth. Components consume tokens
+  only — never raw hex/px.
+  ─────────────────────────────────────────────────────────────────────────
+*/
+@theme {
+  /* ── Type families ───────────────────────────────────────────── */
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Color: monochrome dark foundation, one loud accent ──────── */
+  /* deep navy → violet → black field */
+  --color-bg: oklch(0.15 0.035 280);
+  --color-bg-deep: oklch(0.11 0.028 285);
+  --color-surface: oklch(0.2 0.04 282);
+  --color-surface-raised: oklch(0.25 0.045 282);
+
+  --color-ink: oklch(0.97 0.008 280); /* near-white text, cool */
+  --color-muted: oklch(0.72 0.02 282); /* secondary text */
+  --color-faint: oklch(0.63 0.025 284); /* tertiary / captions — AA on dark bg */
+
+  /* hairline + glass borders (translucent white) */
+  --color-line: oklch(1 0 0 / 0.1);
+  --color-line-strong: oklch(1 0 0 / 0.18);
+
+  /* the single vivid accent — lime/chartreuse */
+  --color-accent: oklch(0.88 0.2 125);
+  --color-accent-dim: oklch(0.8 0.18 125);
+  --color-accent-ink: oklch(0.18 0.03 280); /* text ON accent fills */
+
+  /* atmospheric secondary (gradient companion, not a 2nd accent) */
+  --color-violet: oklch(0.55 0.22 295);
+  --color-azure: oklch(0.62 0.16 240);
+
+  --color-ring: oklch(0.88 0.2 125 / 0.7);
+
+  /* ── Radius: generous + pill ─────────────────────────────────── */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  /* ── Motion: easings (durations live in :root below) ─────────── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ── Fluid display type scale (clamp) ────────────────────────── */
+  --text-hero: clamp(3rem, 1.2rem + 9vw, 9rem);
+  --text-hero--line-height: 0.92;
+  --text-display: clamp(2.5rem, 1.4rem + 5.2vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-h2: clamp(1.9rem, 1.3rem + 2.6vw, 3.25rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.3rem, 1.05rem + 1.1vw, 1.85rem);
+  --text-h3--line-height: 1.12;
+  --text-lead: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  --text-lead--line-height: 1.5;
+}
+
+/*
+  Atmosphere & motion-duration systems — plain :root vars, reused everywhere
+  (gradient/glow are "systems", not per-section improvisations).
+*/
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --dur-slower: 650ms;
+
+  /* one brand gradient + one ambient glow, reused at consistent intensity */
+  --grad-brand: linear-gradient(
+    135deg,
+    var(--color-violet) 0%,
+    var(--color-azure) 55%,
+    var(--color-accent) 130%
+  );
+  --grad-field: radial-gradient(
+      120% 80% at 50% -10%,
+      oklch(0.3 0.09 290 / 0.55) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 60% at 85% 110%,
+      oklch(0.45 0.13 300 / 0.35) 0%,
+      transparent 55%
+    );
+  --glow-accent: 0 0 0 1px oklch(0.88 0.2 125 / 0.25),
+    0 8px 40px -8px oklch(0.88 0.2 125 / 0.35);
+
+  /* glass recipe (floating UI) */
+  --glass-bg: oklch(0.25 0.04 284 / 0.5);
+  --glass-line: oklch(1 0 0 / 0.12);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* keep anchored section headings clear of the fixed nav */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-bg-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Reduced motion: drop transforms/animation globally as the safety net.
+     Components also branch on useReducedMotion for richer fallbacks. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Utility: fine grain to kill gradient banding over large fields */
+@utility grain {
+  position: relative;
+}
+@utility grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+}
